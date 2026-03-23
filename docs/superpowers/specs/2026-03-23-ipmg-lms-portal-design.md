@@ -28,7 +28,7 @@ No gradients anywhere. Green is used sparingly — it means "action" or "done."
 ### Typography
 
 - **Headings:** Distinctive serif (Instrument Serif or DM Serif Display) — professional, not startup-y
-- **Body:** Clean sans-serif (Geist or Satoshi)
+- **Body:** Clean sans-serif (Plus Jakarta Sans — geometric, professional, available on Google Fonts)
 - **Monospace:** Certificate numbers, IDs
 
 ### Visual Language
