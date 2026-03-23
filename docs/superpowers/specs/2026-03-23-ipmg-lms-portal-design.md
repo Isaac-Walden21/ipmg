@@ -82,7 +82,9 @@ Extends Supabase `auth.users`. Created automatically via database trigger on use
 | title | text | |
 | description | text | |
 | sort_order | int | for ordering |
+| published | boolean | default false, only published modules visible to employees |
 | created_at | timestamptz | default now() |
+| updated_at | timestamptz | default now(), auto-updated via trigger |
 
 ### `sections`
 
@@ -95,6 +97,7 @@ Extends Supabase `auth.users`. Created automatically via database trigger on use
 | video_url | text | Supabase Storage path |
 | duration_seconds | int | |
 | sort_order | int | for ordering within module |
+| created_at | timestamptz | default now() |
 
 ### `progress`
 
@@ -117,7 +120,7 @@ Unique constraint on `(user_id, section_id)`.
 | certificate_number | text | generated, unique |
 | issued_at | timestamptz | default now() |
 
-Created automatically when all sections across all modules are marked complete (via database function or application logic).
+Created via application logic in the server action that handles "mark as complete." When the final section is marked done, the server action checks total completion and inserts the certificate row.
 
 ### Storage Buckets
 
@@ -150,6 +153,7 @@ Created automatically when all sections across all modules are marked complete (
 |-------|------|
 | `/` | Login |
 | `/set-password` | Set password from invite link |
+| `/reset-password` | Reset password from forgot-password email |
 | `/certificate/[cert-number]` | Public shareable certificate view |
 
 ### Employee (auth required, role: employee)
@@ -158,7 +162,7 @@ Created automatically when all sections across all modules are marked complete (
 |-------|------|
 | `/dashboard` | Welcome, progress overview, module cards |
 | `/module/[id]` | Video player + section sidebar |
-| `/certificate` | View own certificate (redirects to `/certificate/[cert-number]`) |
+| `/certificate` | View own certificate (redirects to `/certificate/[cert-number]`). If not yet earned, shows progress summary with remaining modules and encouragement message. |
 
 ### Admin (auth required, role: admin)
 
@@ -174,7 +178,15 @@ Created automatically when all sections across all modules are marked complete (
 
 ### Login (`/`)
 
-Centered card on white/light gray background. IPMG logo large at top center. Email and password fields. Green "Sign In" button. Subtle fade-in on load. No extraneous elements.
+Centered card on white/light gray background. IPMG logo large at top center. Email and password fields. Green "Sign In" button. "Forgot Password?" link below the button (triggers Supabase `resetPasswordForEmail`). Subtle fade-in on load. No extraneous elements.
+
+### Set Password (`/set-password`)
+
+Centered card matching login styling. IPMG logo at top. "Set Your Password" heading. Password field + confirm password field. Minimum 8 characters validation. Green "Set Password" button. On success, redirect to `/dashboard`. This page is reached via the invite email magic link.
+
+### Reset Password (`/reset-password`)
+
+Same layout as Set Password. "Reset Your Password" heading. New password + confirm fields. Reached via forgot-password email link. On success, redirect to `/dashboard`.
 
 ### Employee Dashboard (`/dashboard`)
 
@@ -205,7 +217,7 @@ Centered card on white/light gray background. IPMG logo large at top center. Ema
 - Table: name, email, role, modules completed, progress bar, last active, certificate status
 - "Invite Employee" button — modal with email + name fields
 - Click row for detailed per-section progress view
-- Remove employee with confirmation dialog
+- Remove employee with confirmation dialog. Removal disables the Supabase Auth account but preserves progress and certificate data for audit purposes.
 
 ### Admin Modules (`/admin/modules`)
 
@@ -236,6 +248,8 @@ Centered card on white/light gray background. IPMG logo large at top center. Ema
 - **Mobile:** Bottom tab bar navigation.
 - **Navbar:** IPMG logo, role indicator badge ("Admin" or "Employee"), user avatar + dropdown (settings, sign out).
 - Admin and employee share the shell layout but see different nav items based on role.
+- Admins can also access the employee dashboard and complete training. They see both admin and employee nav items. This allows admins to test the training flow and take courses themselves.
+- **Responsive breakpoint:** `md` (768px per Tailwind defaults). Below `md` = mobile layout, above = desktop.
 
 ## Animations
 
@@ -273,14 +287,42 @@ Staggered fade-up: heading first, then content items in sequence. 50ms delay bet
 - No loading skeletons
 - No gradient animations or color shifts
 
+## Server Actions
+
+All mutations use Next.js Server Actions (not API routes). These require the Supabase service role key for admin operations:
+
+- `inviteEmployee(email, fullName)` — calls `supabase.auth.admin.inviteUserByEmail()`
+- `removeEmployee(userId)` — disables auth account, preserves data
+- `promoteToAdmin(userId)` — updates `profiles.role`
+- `createModule(title, description)` — inserts module row
+- `updateModule(id, data)` — updates module fields
+- `deleteModule(id)` — deletes module and cascaded sections
+- `reorderModules(orderedIds)` — batch update `sort_order`
+- `createSection(moduleId, data)` — inserts section row
+- `updateSection(id, data)` — updates section fields, including `video_url` after upload
+- `deleteSection(id)` — deletes section and associated progress rows
+- `markSectionComplete(sectionId)` — upserts progress row, checks for full completion, issues certificate if earned
+- `resetPasswordEmail(email)` — calls `supabase.auth.resetPasswordForEmail()`
+
+## Empty & Error States
+
+- **Employee dashboard (new user, zero progress):** All module cards show "Not Started" badge, progress bar at 0%. Welcome message encourages them to begin.
+- **Employee dashboard (no modules published):** Message: "No training modules are available yet. Check back soon."
+- **Module view (video not uploaded):** Placeholder area with message: "Video content coming soon." Section can still be viewed but not marked complete until video is present.
+- **Video playback failure:** Fallback message over the player area: "Unable to load video. Please try again or contact your administrator."
+- **Upload failure:** Error toast with retry option. Upload progress bar resets.
+- **Certificate page (not yet earned):** Shows overall progress summary — modules completed vs. remaining. Encouragement message. No certificate layout rendered.
+- **Admin dashboard (no employees):** Stat cards show zeros. Table shows empty state with "Invite your first employee" CTA.
+- **Network errors:** Toast notification with error description. No silent failures.
+
 ## Video Upload Flow
 
 1. Admin navigates to module editor, clicks upload on a section
-2. File picker or drag-and-drop accepts `.mp4`, `.mov`, `.webm`
+2. File picker or drag-and-drop accepts `.mp4`, `.mov`, `.webm` (max 500 MB per file, `.mp4` recommended)
 3. File uploads to Supabase Storage `videos` bucket via signed upload URL
 4. Progress bar shows upload percentage in real-time
 5. On completion, `video_url` is saved to the section record
-6. Thumbnail can be generated client-side from the first frame, or admin can scrub to a frame
+6. Thumbnail auto-generated client-side from the first video frame via canvas on upload completion
 
 ## Certificate Generation
 
@@ -302,7 +344,7 @@ Client-side using jsPDF or html2canvas + jsPDF:
 ## Scale Considerations
 
 - ~20 employees per year, ~45 min of video content
-- Supabase free tier may suffice initially; Pro ($25/mo) recommended for production reliability
+- Supabase Pro ($25/mo) required from day one — 45 min of HD video is 1-3 GB, exceeding the free tier's 1 GB storage limit
 - No CDN needed at this scale
 - Video files served directly from Supabase Storage with authenticated URLs
 - No caching layer needed
