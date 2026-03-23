@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IPMG Employee Training Portal
 
-## Getting Started
+> **Indiana Professional Management Group** — Employee Training & Development LMS
 
-First, run the development server:
+A polished, client-ready demo of an LMS (Learning Management System) built for IPMG. This is a Next.js app showcasing what a full training portal would look like.
+
+## 🚀 Live Demo Features
+
+- **Login Page** — Branded login with IPMG colors + demo credentials
+- **Employee Dashboard** — Progress overview, module cards, status badges
+- **Module View** — Video player placeholder, section-by-section progress, mark complete
+- **Admin Dashboard** (`/admin`) — Employee table, stats, completion tracking  
+- **Certificate Page** (`/certificate/[id]`) — Professional printable certificate
+
+## 🛠 Tech Stack
+
+- **Next.js 16** (App Router)
+- **TypeScript**
+- **Tailwind CSS**
+- No database — all mock data in `lib/data.ts`
+
+## 📦 Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Visit http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚢 Deploy to Vercel (Manual)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Push this repo to GitHub (Isaac-Walden21/ipmg-training)
+2. Go to [vercel.com/new](https://vercel.com/new)
+3. Import the GitHub repo
+4. Click **Deploy** — Vercel auto-detects Next.js
+5. Done! No environment variables needed.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Or via CLI (once logged in):
+```bash
+npx vercel login
+npx vercel --prod
+```
 
-## Learn More
+## 🎨 Branding
 
-To learn more about Next.js, take a look at the following resources:
+| Element | Value |
+|---------|-------|
+| Primary Blue | `#2ea3f2` |
+| Secondary Purple | `#974df3` |
+| Dark Accent | `#2d3940` |
+| Font | Inter |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📁 Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+app/
+  page.tsx              # Login
+  dashboard/page.tsx    # Employee dashboard
+  module/[id]/page.tsx  # Module view
+  admin/page.tsx        # Admin dashboard
+  certificate/[id]/page.tsx  # Certificate
+components/
+  Navbar.tsx            # Shared navigation
+lib/
+  data.ts               # All mock data
+public/
+  ipmg-logo.png         # Official IPMG logo
+```
 
-## Deploy on Vercel
+## 🔐 Demo Login
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Email:** sarah.johnson@ipmg.org  
+- **Password:** anything (no real auth)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+Built for IPMG © 2026 Indiana Professional Management Group
