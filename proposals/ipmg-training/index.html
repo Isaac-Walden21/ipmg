@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPMG Employee Training Portal | Proposal — Twenty One Media</title>
+  <meta name="description" content="Custom employee training portal proposal for Indiana Professional Management Group by Twenty One Media.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>.reveal,.timeline-node{opacity:1!important;transform:none!important;}</style></noscript>
+</head>
+<body>
+
+  <!-- 1. Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <img src="images/ipmg-logo.png" alt="IPMG" class="hero-logo">
+      <h1>Employee Training Portal</h1>
+      <p class="hero-subtitle">A proposal from Twenty One Media</p>
+    </div>
+    <div class="scroll-indicator"><span></span></div>
+  </section>
+
+  <!-- 2. The Problem -->
+  <section id="problem">
+    <div class="container reveal">
+      <div class="section-label">The Challenge</div>
+      <h2>Training shouldn't be this hard.</h2>
+      <p>Right now, onboarding new employees means inconsistent training, no way to verify completion, and no system to track who's certified. Every new hire gets a different experience depending on who trains them and when. There's no single source of truth — and no proof that training actually happened.</p>
+      <button class="comment-btn" onclick="toggleComment('problem')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Leave a note
+      </button>
+      <div class="comment-form" id="form-problem">
+        <div class="comment-form-inner">
+          <input type="text" placeholder="Your name" maxlength="100" id="name-problem" required>
+          <textarea placeholder="Your thoughts..." maxlength="2000" id="comment-problem" required></textarea>
+          <input type="text" class="hp-field" tabindex="-1" autocomplete="off" id="hp-problem">
+          <button class="comment-submit" onclick="submitComment('problem')">Submit</button>
+        </div>
+      </div>
+      <div class="comments-list" id="comments-problem"></div>
+    </div>
+  </section>
+
+  <!-- 3. The Solution -->
+  <section id="solution">
+    <div class="container reveal">
+      <div class="section-label">The Solution</div>
+      <h2>One platform. Fully yours.</h2>
+      <p>We build IPMG a custom training portal — branded, owned, and controlled entirely by your team. Professional video content filmed on-site, delivered through a platform your employees log into, complete at their own pace, and earn a certificate when they're done.</p>
+
+      <div class="two-pillars">
+        <div class="pillar-card reveal">
+          <div class="pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 16 21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Professional Video Production</h3>
+          <ul>
+            <li>On-site filming at IPMG in Lafayette</li>
+            <li>Multi-camera, cinematic quality</li>
+            <li>Professional editing with graphics and lower thirds</li>
+            <li>45+ minutes of polished training content</li>
+            <li>Organized into 3+ focused modules</li>
+          </ul>
+        </div>
+        <div class="pillar-card reveal">
+          <div class="pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Custom Training Portal</h3>
+          <ul>
+            <li>Fully branded as IPMG — your logo, your colors</li>
+            <li>Employee login with progress tracking</li>
+            <li>Section-by-section video modules</li>
+            <li>Admin dashboard to manage everything</li>
+            <li>Automatic certification on completion</li>
+          </ul>
+        </div>
+      </div>
+
+      <button class="comment-btn" onclick="toggleComment('solution')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Leave a note
+      </button>
+      <div class="comment-form" id="form-solution">
+        <div class="comment-form-inner">
+          <input type="text" placeholder="Your name" maxlength="100" id="name-solution" required>
+          <textarea placeholder="Your thoughts..." maxlength="2000" id="comment-solution" required></textarea>
+          <input type="text" class="hp-field" tabindex="-1" autocomplete="off" id="hp-solution">
+          <button class="comment-submit" onclick="submitComment('solution')">Submit</button>
+        </div>
+      </div>
+      <div class="comments-list" id="comments-solution"></div>
+    </div>
+  </section>
+
+  <!-- 4. Portal Features -->
+  <section id="features">
+    <div class="container">
+      <div class="section-label reveal">Platform Capabilities</div>
+      <h2 class="reveal">Everything your training program needs.</h2>
+
+      <div class="feature-grid">
+        <div class="feature-card reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <h4>Video-Based Training</h4>
+          <p>Professional video modules employees watch at their own pace.</p>
+        </div>
+        <div class="feature-card reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          <h4>Progress Tracking</h4>
+          <p>Section-by-section completion. Employees see exactly where they are.</p>
+        </div>
+        <div class="feature-card reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          <h4>Admin Dashboard</h4>
+          <p>See who completed what. Track every employee's progress in real time.</p>
+        </div>
+        <div class="feature-card reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>
+          <h4>Certification</h4>
+          <p>Automatic certificate issued on completion. Downloadable PDF and shareable link.</p>
+        </div>
+        <div class="feature-card reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <h4>Video Management</h4>
+          <p>Upload, swap, and reorder training videos. Add new modules anytime.</p>
+        </div>
+        <div class="feature-card reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          <h4>Employee Management</h4>
+          <p>Invite employees by email. They set their password and start training.</p>
+        </div>
+        <div class="feature-card reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <h4>Mobile Ready</h4>
+          <p>Works on any device. Employees can train from their phone or tablet.</p>
+        </div>
+        <div class="feature-card reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <h4>Scalable</h4>
+          <p>Add unlimited modules and content as your training needs grow.</p>
+        </div>
+      </div>
+
+      <button class="comment-btn" onclick="toggleComment('features')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Leave a note
+      </button>
+      <div class="comment-form" id="form-features">
+        <div class="comment-form-inner">
+          <input type="text" placeholder="Your name" maxlength="100" id="name-features" required>
+          <textarea placeholder="Your thoughts..." maxlength="2000" id="comment-features" required></textarea>
+          <input type="text" class="hp-field" tabindex="-1" autocomplete="off" id="hp-features">
+          <button class="comment-submit" onclick="submitComment('features')">Submit</button>
+        </div>
+      </div>
+      <div class="comments-list" id="comments-features"></div>
+    </div>
+  </section>
+
+  <!-- 5. Why This Matters -->
+  <section id="value">
+    <div class="container reveal">
+      <div class="section-label">Why It Matters</div>
+      <h2>This isn't software you rent. It's software you own.</h2>
+      <div class="value-points">
+        <div class="value-point">
+          <div class="value-number">$200+</div>
+          <p>What comparable training platforms charge <em>per month</em> — with their branding, not yours.</p>
+        </div>
+        <div class="value-point">
+          <div class="value-number">$25</div>
+          <p>Your total monthly cost after delivery. Hosting only. No per-seat fees. No licensing.</p>
+        </div>
+        <div class="value-point">
+          <div class="value-number">100%</div>
+          <p>Branded as IPMG. Your employees see your logo, your colors, your name. Not a third-party vendor.</p>
+        </div>
+      </div>
+      <p class="value-closer">Scale your entire training operation to this platform — onboarding, compliance, professional development, all in one place. Start with these 3 modules. Add more whenever you need them.</p>
+
+      <button class="comment-btn" onclick="toggleComment('value')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Leave a note
+      </button>
+      <div class="comment-form" id="form-value">
+        <div class="comment-form-inner">
+          <input type="text" placeholder="Your name" maxlength="100" id="name-value" required>
+          <textarea placeholder="Your thoughts..." maxlength="2000" id="comment-value" required></textarea>
+          <input type="text" class="hp-field" tabindex="-1" autocomplete="off" id="hp-value">
+          <button class="comment-submit" onclick="submitComment('value')">Submit</button>
+        </div>
+      </div>
+      <div class="comments-list" id="comments-value"></div>
+    </div>
+  </section>
+
+  <!-- 6. Investment -->
+  <section id="investment">
+    <div class="container reveal">
+      <div class="section-label">Investment</div>
+      <h2>One project. One price.</h2>
+
+      <div class="investment-card">
+        <div class="investment-price">$10,000</div>
+        <div class="investment-label">One-Time Investment</div>
+
+        <div class="investment-includes">
+          <h4>Includes:</h4>
+          <ul>
+            <li>On-site video production — 1 day, multi-camera, Lafayette IN</li>
+            <li>Full post-production — editing, graphics, lower thirds, b-roll</li>
+            <li>45+ minutes of professional training content across 3+ modules</li>
+            <li>Custom training portal — built, branded, and deployed</li>
+            <li>Admin dashboard with full employee management</li>
+            <li>Employee certification system (PDF + shareable link)</li>
+            <li>Video upload and management tools</li>
+            <li>Mobile-responsive design</li>
+            <li>90-day delivery</li>
+          </ul>
+        </div>
+
+        <div class="investment-ongoing">
+          <h4>Ongoing Cost:</h4>
+          <p>~$25/month hosting (Supabase + Vercel). No other fees.</p>
+        </div>
+      </div>
+
+      <button class="comment-btn" onclick="toggleComment('investment')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Leave a note
+      </button>
+      <div class="comment-form" id="form-investment">
+        <div class="comment-form-inner">
+          <input type="text" placeholder="Your name" maxlength="100" id="name-investment" required>
+          <textarea placeholder="Your thoughts..." maxlength="2000" id="comment-investment" required></textarea>
+          <input type="text" class="hp-field" tabindex="-1" autocomplete="off" id="hp-investment">
+          <button class="comment-submit" onclick="submitComment('investment')">Submit</button>
+        </div>
+      </div>
+      <div class="comments-list" id="comments-investment"></div>
+    </div>
+  </section>
+
+  <!-- 7. Timeline -->
+  <section id="timeline">
+    <div class="container">
+      <div class="section-label reveal">Timeline</div>
+      <h2 class="reveal">90 days from start to launch.</h2>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-node" style="--delay: 0"></div>
+          <div class="timeline-content reveal">
+            <div class="timeline-week">Weeks 1–2</div>
+            <h4>Pre-Production</h4>
+            <p>Planning, shot list, module structure, and scheduling the shoot day.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-node" style="--delay: 1"></div>
+          <div class="timeline-content reveal">
+            <div class="timeline-week">Weeks 3–4</div>
+            <h4>Production</h4>
+            <p>On-site filming at IPMG in Lafayette. Multi-camera, full crew.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-node" style="--delay: 2"></div>
+          <div class="timeline-content reveal">
+            <div class="timeline-week">Weeks 5–8</div>
+            <h4>Post-Production</h4>
+            <p>Editing, graphics, lower thirds, b-roll integration, review cycles.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-node" style="--delay: 3"></div>
+          <div class="timeline-content reveal">
+            <div class="timeline-week">Weeks 6–10</div>
+            <h4>Portal Development</h4>
+            <p>Custom platform built in parallel with video editing. Auth, progress tracking, admin tools, certification.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-node" style="--delay: 4"></div>
+          <div class="timeline-content reveal">
+            <div class="timeline-week">Weeks 11–12</div>
+            <h4>Testing &amp; Delivery</h4>
+            <p>QA testing, admin training, content upload, go-live.</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="comment-btn" onclick="toggleComment('timeline')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Leave a note
+      </button>
+      <div class="comment-form" id="form-timeline">
+        <div class="comment-form-inner">
+          <input type="text" placeholder="Your name" maxlength="100" id="name-timeline" required>
+          <textarea placeholder="Your thoughts..." maxlength="2000" id="comment-timeline" required></textarea>
+          <input type="text" class="hp-field" tabindex="-1" autocomplete="off" id="hp-timeline">
+          <button class="comment-submit" onclick="submitComment('timeline')">Submit</button>
+        </div>
+      </div>
+      <div class="comments-list" id="comments-timeline"></div>
+    </div>
+  </section>
+
+  <!-- 8. Next Steps -->
+  <section id="next-steps">
+    <div class="container reveal">
+      <div class="section-label">Next Steps</div>
+      <h2>Ready to move forward?</h2>
+      <p>Click below to approve this proposal, or leave any questions and feedback using the comment buttons throughout the page.</p>
+      <p class="contact-line">Questions? Reach out directly — <a href="mailto:isaac@twentyonemedia.com">isaac@twentyonemedia.com</a></p>
+
+      <button class="approve-btn" onclick="approveProposal()">Approve This Proposal</button>
+
+      <div class="general-feedback">
+        <h4>General Feedback</h4>
+        <div class="comment-form open" id="form-general">
+          <div class="comment-form-inner">
+            <input type="text" placeholder="Your name" maxlength="100" id="name-general" required>
+            <textarea placeholder="Questions, thoughts, or feedback..." maxlength="2000" id="comment-general" required></textarea>
+            <input type="text" class="hp-field" tabindex="-1" autocomplete="off" id="hp-general">
+            <button class="comment-submit" onclick="submitComment('general')">Submit</button>
+          </div>
+        </div>
+        <div class="comments-list" id="comments-general"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand">Twenty One Media</div>
+      <p>Isaac Walden — <a href="mailto:isaac@twentyonemedia.com">isaac@twentyonemedia.com</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
