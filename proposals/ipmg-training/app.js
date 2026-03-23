@@ -42,7 +42,7 @@ var sbClient = null;
 try {
   // Using existing Twenty1 Media Supabase project (same as KFD proposal)
   const SUPABASE_URL = 'https://kyujxmakzmhnqdtjmllm.supabase.co';
-  const SUPABASE_ANON_KEY = 'REPLACE_WITH_ANON_KEY'; // Get from Supabase dashboard → Settings → API
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt5dWp4bWFrem1obnFkdGptbGxtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3ODU1NTIsImV4cCI6MjA4OTM2MTU1Mn0.f0kR_q2-hRPA5r3AkJzQQAn6lEC7dkFm-bVrjWzbUlk';
   sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 } catch (e) {
   console.warn('Supabase failed to load — comments and approvals disabled.', e);
