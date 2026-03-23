@@ -341,6 +341,75 @@ Client-side using jsPDF or html2canvas + jsPDF:
 - Matches the on-screen design
 - Includes IPMG logo, employee name, modules, date, certificate number
 
+## Proposal Page
+
+A standalone pitch page sent to IPMG via email to win the project. Matches the portal's corporate premium green/white aesthetic so the proposal itself is a preview of the brand experience. Deployed separately on Vercel.
+
+### Tech
+
+Static HTML/CSS/JS (same approach as the KFD recruitment proposal). Supabase integration for comments and approval tracking. No framework — fast, lightweight, single file.
+
+### Aesthetic
+
+- White background, IPMG green (`#5B9A3B`) accents
+- Same typography as the portal (serif headings, sans-serif body)
+- No gradients, no dark theme
+- Scroll-reveal animations on sections
+- Clean, generous whitespace — feels like a premium document, not a website
+
+### Sections
+
+1. **Hero** — IPMG logo + "Employee Training Portal" title. "A proposal from Twenty1 Media" subtitle. Scroll indicator.
+
+2. **The Problem** — Brief framing of what IPMG is dealing with: onboarding is manual, training is inconsistent, no way to track completion, no certification system. 2-3 sentences max.
+
+3. **The Solution** — Overview of what we're building. Two pillars:
+   - **Professional Video Production** — cinematic training content filmed on-site at IPMG. Multi-camera, professional editing, graphics, lower thirds. 45 minutes of polished content across 3+ modules.
+   - **Custom Training Portal** — branded IPMG platform where employees log in, watch training videos, track progress, and earn a certificate. Admin dashboard to manage everything. Fully owned by IPMG, not a rental.
+
+4. **Portal Features** — Feature cards highlighting key capabilities:
+   - Video-based training modules
+   - Section-by-section progress tracking
+   - Employee certification with PDF download
+   - Admin dashboard with full employee oversight
+   - Video management (upload, swap, reorder)
+   - Employee invite system
+   - Mobile-friendly responsive design
+   - Scalable — add unlimited modules and training content over time
+
+5. **Why This Matters** — The sell. Key points:
+   - "A comparable training platform costs $200+/month from a SaaS vendor — with their branding, not yours."
+   - "This is fully branded as IPMG. Your employees see your logo, your colors, your name."
+   - "You own it. No per-seat licensing. No monthly software fees beyond $25/mo hosting."
+   - "Scale your entire training operation to this platform — onboarding, compliance, professional development, all in one place."
+
+6. **Investment** — Single card, clean layout:
+   - **$10,000** — one-time investment
+   - Includes: on-site video production (1 day, multi-camera), post-production (editing, graphics, lower thirds, b-roll), custom training portal (built and deployed), admin dashboard, employee certification system, 90-day delivery
+   - Ongoing cost: ~$25/month hosting (Supabase + Vercel)
+
+7. **Timeline** — 90-day visual timeline:
+   - **Weeks 1-2:** Pre-production (planning, shot list, module structure)
+   - **Weeks 3-4:** Production (on-site filming at IPMG, Lafayette)
+   - **Weeks 5-8:** Post-production (editing, graphics, review cycles)
+   - **Weeks 6-10:** Portal development (built in parallel with editing)
+   - **Weeks 11-12:** Testing, training, delivery, go-live
+
+8. **Next Steps** — "Approve This Proposal" button. Feedback form for questions/comments. Contact info for Isaac.
+
+9. **Footer** — Twenty1 Media branding, contact info.
+
+### Supabase Tables (proposal-specific)
+
+Uses the same Supabase project. Two tables:
+
+- `proposal_comments` — proposal_id, section, author_name, comment, created_at
+- `proposal_approvals` — proposal_id, approver_name, created_at
+
+### Inline Comments
+
+Each major section has a "Leave a note" button that expands a comment form. Client can leave feedback on specific sections without needing email back-and-forth. Same pattern as the KFD proposal.
+
 ## Scale Considerations
 
 - ~20 employees per year, ~45 min of video content
